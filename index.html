@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Jogja Ω-CCTV Command Center — Redirect</title>
+  <title>Jogja Ω-CCTV Command Center</title>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -63,29 +63,20 @@
       font-weight: 600;
       padding: 12px 16px;
       border-radius: 10px;
-      margin-bottom: 10px;
     }
     .btn:hover { background: #0369a1; }
-    .btn-sec {
-      background: #1e293b;
-      color: #cbd5e1;
-      font-size: 13px;
-      padding: 10px 14px;
-    }
-    .btn-sec:hover { background: #334155; }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">Fold5 Unit #2 • Auto-Redirect</span>
+    <span class="badge">Live Public Gateway</span>
     <h1>Jogja Ω-CCTV Command Center</h1>
-    <p id="status">Mengambil alamat tunnel terbaru dari server...</p>
+    <p id="status">Mengambil alamat gateway terbaru...</p>
     <div class="meta">
       <div><strong>URL Aktif:</strong> <span id="target-url">Memuat...</span></div>
       <div><strong>Diperbarui:</strong> <span id="updated-at">-</span></div>
     </div>
     <a id="btn-open" class="btn" href="#" rel="noopener">Buka Dashboard CCTV</a>
-    <a class="btn btn-sec" href="http://100.102.17.103:8090" rel="noopener">Akses Tailscale (Privat): 100.102.17.103:8090</a>
   </div>
 
   <script>
@@ -115,7 +106,7 @@
         statusEl.textContent = "Mengarahkan otomatis ke Jogja Ω-CCTV...";
         window.location.replace(data.url);
       } catch (err) {
-        statusEl.textContent = "Menunggu tunnel aktif (" + err.message + "). Mencoba ulang dalam 5 detik...";
+        statusEl.textContent = "Menunggu gateway aktif (" + err.message + "). Mencoba ulang dalam 5 detik...";
         setTimeout(() => window.location.reload(), 5000);
       }
     })();
