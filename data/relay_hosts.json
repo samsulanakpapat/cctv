@@ -1,0 +1,9 @@
+{
+  "updated_at": "2026-12-21 22:39:33",
+  "hosts": {
+    "cctv.jambikota.go.id": "https://cctv.jambikota.go.id/",
+    "pelindung.bandung.go.id:3443": "https://pelindung.bandung.go.id/",
+    "cctv.cirebonkota.go.id": "https://cctv.cirebonkota.go.id/",
+    "restreamer.salatiga.go.id": "https://cctv.salatiga.go.id/"
+  }
+}
