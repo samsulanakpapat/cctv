@@ -6,71 +6,25 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Jogja Ω-CCTV Command Center</title>
+  <title>Jogja–Jateng Ω-CCTV Command Center</title>
   <style>
     :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0b101b;
-      color: #e2e8f0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding: 20px;
-    }
-    .card {
-      max-width: 460px;
-      width: 100%;
-      background: #131b2e;
-      border: 1px solid #26334d;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 999px;
-      padding: 4px 10px;
-      margin-bottom: 12px;
-    }
-    h1 { margin: 0 0 8px; font-size: 20px; }
-    p { margin: 0 0 16px; color: #94a3b8; font-size: 14px; line-height: 1.5; }
-    .meta {
-      background: #0d1424;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      margin-bottom: 16px;
-      word-break: break-all;
-    }
-    .meta div { margin-bottom: 6px; }
-    .meta div:last-child { margin-bottom: 0; }
-    .btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: #0284c7;
-      color: #ffffff;
-      font-weight: 600;
-      padding: 12px 16px;
-      border-radius: 10px;
-    }
-    .btn:hover { background: #0369a1; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#0b101b; color:#e2e8f0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:20px; }
+    .card { max-width:460px; width:100%; background:#131b2e; border:1px solid #26334d; border-radius:16px; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+    .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#38bdf8; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); border-radius:999px; padding:4px 10px; margin-bottom:12px; }
+    h1 { margin:0 0 8px; font-size:20px; }
+    p { margin:0 0 16px; color:#94a3b8; font-size:14px; line-height:1.5; }
+    .meta { background:#0d1424; border:1px solid #1e293b; border-radius:10px; padding:12px; font-size:13px; margin-bottom:16px; word-break:break-all; }
+    .meta div { margin-bottom:6px; }
+    .meta div:last-child { margin-bottom:0; }
+    .btn { display:block; text-align:center; text-decoration:none; background:#0284c7; color:#fff; font-weight:600; padding:12px 16px; border-radius:10px; }
+    .btn:hover { background:#0369a1; }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">Live Public Gateway</span>
-    <h1>Jogja Ω-CCTV Command Center</h1>
+    <span class="badge">Live Public Gateway v3.0</span>
+    <h1>Jogja–Jateng Ω-CCTV Command Center</h1>
     <p id="status">Mengambil alamat gateway terbaru...</p>
     <div class="meta">
       <div><strong>URL Aktif:</strong> <span id="target-url">Memuat...</span></div>
@@ -83,6 +37,7 @@
     (async function () {
       const params = new URLSearchParams(window.location.search);
       const stay = params.get("stay") === "1";
+      const cam = params.get("cam") || "";
       const statusEl = document.getElementById("status");
       const urlEl = document.getElementById("target-url");
       const updatedEl = document.getElementById("updated-at");
@@ -92,19 +47,18 @@
         const res = await fetch("./url.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (!data.url || !data.url.startsWith("https://")) {
-          throw new Error("URL belum tersedia");
-        }
-        urlEl.textContent = data.url;
+        if (!data.url || !data.url.startsWith("https://")) throw new Error("URL belum tersedia");
+        const dest = cam ? (data.url.replace(/\/$/, "") + "/?cam=" + encodeURIComponent(cam)) : data.url;
+        urlEl.textContent = dest;
         updatedEl.textContent = data.updated_at || "-";
-        btnOpen.href = data.url;
+        btnOpen.href = dest;
 
         if (stay) {
           statusEl.textContent = "Mode inspeksi (?stay=1). Klik tombol di bawah untuk membuka dashboard.";
           return;
         }
-        statusEl.textContent = "Mengarahkan otomatis ke Jogja Ω-CCTV...";
-        window.location.replace(data.url);
+        statusEl.textContent = cam ? "Mengarahkan langsung ke kamera pilihan..." : "Mengarahkan otomatis ke Jogja–Jateng Ω-CCTV...";
+        window.location.replace(dest);
       } catch (err) {
         statusEl.textContent = "Menunggu gateway aktif (" + err.message + "). Mencoba ulang dalam 5 detik...";
         setTimeout(() => window.location.reload(), 5000);
